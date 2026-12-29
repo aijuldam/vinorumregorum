@@ -20,7 +20,7 @@ COLS = ['id','country','appellation','lies_within','same_area_as','status','hist
 rows = []
 for pid, v in names.items():
     key = pid[4:]; cc, s = key.split('-', 1)
-    if key in twin: continue
+    if key in twin and not (cc == 'FR' and s in sto): continue
     r = dict.fromkeys(COLS, ''); r.update(id=pid, country=cc, appellation=v[0], status='todo')
     r['lies_within'] = ' > '.join(pn[p] for p in reversed([p for p in A.get(key, []) if kc.get(p, 0) >= 5]))
     r['same_area_as'] = ', '.join(pn[t] for t in T.get(key, []))
