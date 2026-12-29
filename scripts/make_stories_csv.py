@@ -9,7 +9,7 @@ kc = {}
 for v in A.values():
     for p in v: kc[p] = kc.get(p, 0) + 1
 nm = lambda cc, s: names.get('PDO-%s-%s' % (cc, s), [s])[0]
-sto = json.load(open('stories/stories.json'))['s']
+sto = {k.split('-', 1)[1]: v for k, v in json.load(open('stories/stories.json'))['s'].items() if k.startswith('FR-')}
 def row_of(v):
     return dict(history_en=v['en'].get('h', ''), history_fr=v['fr'].get('h', ''), pairings_en=v['en'].get('p', ''), pairings_fr=v['fr'].get('p', ''),
                 sources=' ; '.join('%s | %s' % (n, u) for n, u in v['src']))
