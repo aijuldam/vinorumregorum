@@ -6,6 +6,7 @@ Map data and place stories for the Vinorum Maximum cellar map.
 |---|---|
 | `stories/stories.csv` | One row per wine place: history, food pairings, sources. The working file for writing stories. |
 | `stories/BRIEF.md` | The rules for writing a story. |
+| `stories/stories.json` | The stories the site shows, keyed by short id. Built from reviewed rows. |
 | `data/names.json` | Names of the 1,176 EU wine appellations that have an outline, keyed by EU register id. |
 | `data/hierarchy_fr.json` | France: which appellation lies inside which (`a`), and which share the same area (`t`). |
 | `data/cellar_fr.json` | France: detailed outlines of the 13 places in the first test cellar, plus country shapes. |
