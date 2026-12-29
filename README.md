@@ -8,9 +8,8 @@ Map data and place stories for the Vinorum Maximum cellar map.
 | `stories/BRIEF.md` | The rules for writing a story. |
 | `stories/stories.json` | The stories the site shows, keyed by short id. Built from reviewed rows. |
 | `data/names.json` | Names of the 1,176 EU wine appellations that have an outline, keyed by EU register id. |
-| `data/hierarchy_fr.json` | France: which appellation lies inside which (`a`), and which share the same area (`t`). |
-| `data/cellar_fr.json` | France: detailed outlines of the 13 places in the first test cellar, plus country shapes. |
-| `data/others_fr.json` | France: coarse outlines of the other 348 appellations. |
+| `data/places.json` | Every place in all countries: coarse outline, centre, size, EU protection date, which place lies inside which (`a`), which share the same area (`t`), and a name index (`idx`). |
+| `data/detail_<cc>.json` | Fine outlines, one file per country, loaded when a place is opened. |
 | `scripts/` | The Python scripts that build the files above. |
 
 ## Sources
