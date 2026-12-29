@@ -106,6 +106,12 @@ for f in json.load(open(NE))['features']:
     if not g.is_empty: land.append(transform(tr, g))
 land = unary_union(land).simplify(3000).buffer(0)
 xs = [p[7] for p in P]; view = [min(b[0] for b in xs), min(b[1] for b in xs), max(b[2] for b in xs), max(b[3] for b in xs)]
+# Containers that are named after a grape, a colour, a wine style or a "Villages" tier are not regions:
+# they are dropped from "lies within" so that only place names remain (decision of 29 Dec 2026).
+NOT_REGION = {'FR-A0150', 'FR-A0401', 'FR-A0664', 'FR-A0493', 'IT-A0516', 'IT-A0540', 'IT-A1398', 'IT-A0478',
+              'IT-A1046', 'IT-A0427', 'IT-A1068', 'IT-A1111'}
+A = {k: [x for x in v if x not in NOT_REGION] for k, v in A.items()}
+A = {k: v for k, v in A.items() if v}
 out = {'v': 2, 'asof': '2021-11', 'checked': '2026-12-29', 'view': view, 'land': path(land, 4e7, 0), 'p': P, 'a': A, 't': T, 'idx': IDX}
 json.dump(out, open('data/places.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 for cc, d in DET.items():
